@@ -1,4 +1,5 @@
 import tkinter as tk
+from typing import Literal
 
 
 def main():
@@ -9,8 +10,8 @@ def main():
     root.overrideredirect(True)
 
     # Set window size
-    width = 550
-    height = 100
+    width = 800
+    height = 200
 
     # Get screen dimensions
     screen_width = root.winfo_screenwidth()
@@ -22,6 +23,18 @@ def main():
 
     root.geometry(f"{width}x{height}+{x}+{y}")
 
+    userTextBox = tk.Entry(root, width=550, bg="#000000", fg="#FFFFFF")
+    userTextBox.place(relheight=0.15, relx=0, rely=0)
+
+    # Force the text to start at the top left
+    userTextBox.insert(0, "")
+    userTextBox.focus_set()
+
+    def search(event) -> Literal["None"]:
+        print("Searching for:")
+        return "None"
+        # Add your search logic here
+    userTextBox.bind("<Return>", search)
     root.mainloop()
 
 
